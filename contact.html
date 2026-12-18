@@ -2,7 +2,8 @@
 <html lang="zh-Hant-TW">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- interactive-widget=resizes-content：鍵盤彈出時整個版面縮到鍵盤上方（Safari 27.3+、Chrome 108+）；舊版瀏覽器會忽略，改由下方 visualViewport 修補處理 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content">
     <title>聯絡我 / liuminkai</title>
     <link rel="icon" href="icon.jpeg">
     <style>
@@ -500,6 +501,8 @@
             input.focus({ preventScroll: true });
         });
 
+        // Safari 27.3 以前不支援 interactive-widget，以下修補保留給舊版 iOS；
+        // 新版版面已縮到鍵盤上方，這裡算出的位置一樣正確，不會多捲。
         // 鍵盤打開後只捲到剛好露出輸入列，避免 iOS 把輸入列捲到畫面中間；
         // 等鍵盤動畫停下來才修正一次，減少畫面抖動
         let fitPromptTimer = 0;
